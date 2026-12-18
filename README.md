@@ -156,9 +156,13 @@ docs/screenshots/           the images above
 
 ## 🏷 Versioning & releases
 
-Two release lines from one codebase: **stable** (frozen artifacts from the `stable` branch) and
-**beta** (rolling, from `main`). Every release lives in [Releases](../../releases) — signed APKs as
-assets, notes on what changed. See [VERSIONING.md](VERSIONING.md) for the ritual.
+Two release lines from one codebase: **stable** (from the `stable` branch) and **beta** (rolling,
+from `main`). Find release notes and any published APKs in [Releases](../../releases).
+
+For Android, look for an `.apk` under the release’s **Assets**. A release that lists only **Source code**
+archives does not have an installable APK. Use the [web app](https://avithegod2010.github.io/Notes-printifier/)
+or [build the Android APK](#build-android) from source instead. See [VERSIONING.md](VERSIONING.md) for
+the release process.
 
 ## 🤝 Contributing
 
