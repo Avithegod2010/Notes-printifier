@@ -4,10 +4,7 @@
 
 <p><strong>Turn ink-heavy lecture slides into print-ready pages, right in your browser.</strong></p>
 
-<p>
-  <a href="https://avithegod2010.github.io/Notes-printifier/"><img src="https://img.shields.io/badge/Open%20website-2563EB?style=for-the-badge" alt="Open website" /></a>
-  <a href="#the-41-to-14-page-example"><img src="https://img.shields.io/badge/See%20an%20example-166534?style=for-the-badge" alt="See an example" /></a>
-</p>
+<p><strong><a href="https://avithegod2010.github.io/Notes-printifier/">Open Notes Printifier in your browser</a></strong> · <a href="#the-41-to-14-page-example">See the 41-slide comparison</a></p>
 
 </div>
 
