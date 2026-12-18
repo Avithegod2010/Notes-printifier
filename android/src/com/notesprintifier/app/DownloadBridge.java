@@ -1,6 +1,7 @@
 package com.notesprintifier.app;
 
 import android.app.Activity;
+import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Intent;
 import android.net.Uri;
@@ -64,15 +65,27 @@ public class DownloadBridge {
                         mime == null || mime.length() == 0 ? "application/octet-stream" : mime);
                 cv.put(MediaStore.MediaColumns.RELATIVE_PATH,
                         Environment.DIRECTORY_DOWNLOADS + "/Printifier");
-                Uri uri = activity.getContentResolver()
-                        .insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
+                cv.put(MediaStore.MediaColumns.IS_PENDING, 1);
+                ContentResolver resolver = activity.getContentResolver();
+                Uri uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
                 if (uri == null) throw new IllegalStateException("Could not create the file");
-                OutputStream os = activity.getContentResolver().openOutputStream(uri);
-                if (os == null) throw new IllegalStateException("Could not open the file");
                 try {
-                    os.write(bytes);
-                } finally {
-                    os.close();
+                    try (OutputStream os = resolver.openOutputStream(uri)) {
+                        if (os == null) throw new IllegalStateException("Could not open the file");
+                        os.write(bytes);
+                    }
+                    ContentValues published = new ContentValues();
+                    published.put(MediaStore.MediaColumns.IS_PENDING, 0);
+                    if (resolver.update(uri, published, null, null) != 1) {
+                        throw new IllegalStateException("Could not finish saving the file");
+                    }
+                } catch (Exception failure) {
+                    try {
+                        resolver.delete(uri, null, null);
+                    } catch (Exception cleanupFailure) {
+                        failure.addSuppressed(cleanupFailure);
+                    }
+                    throw failure;
                 }
                 savedTo = "Downloads/Printifier/" + safeName;
                 uriForViewer = uri;
