@@ -10,8 +10,9 @@
  */
 
 import { create } from 'zustand';
+import { ES } from './i18n-es';
 
-export type Lang = 'en' | 'hi' | 'mr' | 'ta' | 'bn' | 'gu' | 'pa';
+export type Lang = 'en' | 'hi' | 'mr' | 'ta' | 'bn' | 'gu' | 'pa' | 'es';
 
 /** Languages offered in the switcher — native names, shown as-is. */
 export const LANGUAGES: ReadonlyArray<{ id: Lang; native: string }> = [
@@ -22,6 +23,7 @@ export const LANGUAGES: ReadonlyArray<{ id: Lang; native: string }> = [
   { id: 'bn', native: 'বাংলা' },
   { id: 'gu', native: 'ગુજરાતી' },
   { id: 'pa', native: 'ਪੰਜਾਬੀ' },
+  { id: 'es', native: 'Español' },
 ];
 
 const LANG_IDS = LANGUAGES.map((l) => l.id);
@@ -1140,6 +1142,7 @@ export const useLangStore = create<LangState>((set) => ({
   setLang: (l) => {
     set({ lang: l });
     try {
+      document.documentElement.lang = l;
       window.localStorage.setItem(LS_KEY, l);
     } catch {
       // private mode
@@ -1148,8 +1151,10 @@ export const useLangStore = create<LangState>((set) => ({
   hydrate: () => {
     try {
       const saved = window.localStorage.getItem(LS_KEY);
-      if (saved && LANG_IDS.includes(saved as Lang)) set({ lang: saved as Lang, hydrated: true });
-      else set({ hydrated: true });
+      if (saved && LANG_IDS.includes(saved as Lang)) {
+        document.documentElement.lang = saved;
+        set({ lang: saved as Lang, hydrated: true });
+      } else set({ hydrated: true });
     } catch {
       set({ hydrated: true });
     }
@@ -1163,7 +1168,8 @@ export const useLangStore = create<LangState>((set) => ({
  * Exported for scripts/i18n-missing.ts — the MISSING_TRANSLATIONS.md
  * generator that shows contributors exactly what is still missing.
  */
-export const EXTRA: Record<'mr' | 'ta' | 'bn' | 'gu' | 'pa', Record<string, string>> = {
+export const EXTRA: Record<Exclude<Lang, 'en' | 'hi'>, Record<string, string>> = {
+  es: ES,
   mr: {
     'nav.how': 'कसे चालते',
     'nav.features': 'वैशिष्ट्ये',
