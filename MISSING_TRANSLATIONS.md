@@ -3,9 +3,7 @@
 
 # Missing translations — help make Printifier multilingual! 🌍
 
-Printifier's UI is fully English + हिन्दी. मराठी, தமிழ், বাংলা, ગુજરાતી, ਪੰਜਾਬੀ are
-**partial** — the most visible strings are translated and everything else
-falls back to English (never to a raw key, the app always works).
+Complete dictionaries: English, हिन्दी, Español (Spanish), मराठी (Marathi), தமிழ் (Tamil), বাংলা (Bengali), ગુજરાતી (Gujarati), ਪੰਜਾਬੀ (Punjabi).
 
 **How to contribute a string:**
 
@@ -32,6 +30,13 @@ falls back to English (never to a raw key, the app always works).
 **Priority order:** strings shown on the main flow (upload → arrange →
 enhance → layout → result) matter most; FAQ / marketing strings are nice to
 have but less urgent.
+
+## Español (Spanish) — 0 missing (811/811 done, 100%)
+
+Translate into the language and add them to `src/lib/i18n-es.ts`:
+
+| Key | English text |
+| --- | --- |
 
 ## मराठी (Marathi) — 0 missing (811/811 done, 100%)
 
